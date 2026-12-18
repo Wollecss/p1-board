@@ -1,0 +1,325 @@
+<!doctype html><meta charset="utf-8"><title>Project1 · Character Combo Trees</title>
+<style>
+html,body{margin:0;height:100%;background:radial-gradient(ellipse at 50% 45%,#1d2236 0%,#0e1018 55%,#07080c 100%);color:#e6dfcf;font:13px Georgia,serif;overflow:hidden;user-select:none}
+#top{position:fixed;left:0;right:0;top:0;padding:10px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:linear-gradient(#0b0d12,#0b0d12cc,transparent);z-index:3;pointer-events:none}
+#top>*{pointer-events:auto}
+.chip{padding:4px 12px;border-radius:14px;border:1px solid #fff4;cursor:pointer;font-family:system-ui;font-size:12px;transition:.15s}
+.chip.off{opacity:.32}
+.chip.char{background:#181d2c;color:#f0d9a0;border-color:#c9a85a66;font-weight:600}
+.chip.char.active{background:#342810;color:#ffe7a8;border-color:#f0d9a0;box-shadow:0 0 10px #c9a85a55}
+.sep{width:1px;height:18px;background:#ffffff24;margin:0 4px}
+#side{position:fixed;right:0;top:0;bottom:0;width:350px;background:#12151cf4;border-left:1px solid #5a4a2a;padding:48px 18px 20px;box-sizing:border-box;overflow:auto;transform:translateX(100%);transition:.2s;z-index:4;font-family:system-ui;user-select:text}
+#side.open{transform:none}
+#side h2{margin:0 0 4px;font:20px Georgia,serif;color:#f0d9a0}
+#side .sub{color:#a89f8c;font-size:12px;margin-bottom:10px}
+#side .k{color:#c9a85a;font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin-top:14px;margin-bottom:4px}
+#side code{background:#ffffff14;padding:2px 6px;border-radius:4px;font-size:11.5px;word-break:break-all;display:inline-block}
+#side .badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;margin-right:6px}
+#side ul{margin:4px 0 0 18px;padding:0;line-height:1.5}
+#x{position:absolute;right:14px;top:12px;cursor:pointer;font-size:18px;color:#c9a85a}
+svg{width:100%;height:100%;cursor:grab}
+svg.dragging{cursor:grabbing}
+.node{cursor:pointer}.node .ring{transition:.15s}.node:hover .ring{stroke-width:5;filter:url(#glow)}
+.lbl{font:600 11.5px Georgia,serif;fill:#e9dfc4;text-anchor:middle;pointer-events:none}
+.sublbl{font:600 10px system-ui;text-anchor:middle;pointer-events:none}
+.pill{fill:#0b0d12;opacity:.82;stroke:#ffffff22}
+.edge{fill:none;stroke-linecap:round}
+#tip{position:fixed;pointer-events:none;background:#12151cf2;border:1px solid #c9a85a88;border-radius:8px;padding:7px 11px;font:12px system-ui;color:#f0e6c8;z-index:6;display:none;max-width:290px;line-height:1.4}
+#help{position:fixed;left:14px;bottom:10px;font:11px system-ui;color:#8a8573;z-index:3}
+#legend{position:fixed;right:14px;bottom:10px;font:11px system-ui;color:#a9a292;z-index:3;display:flex;gap:12px;align-items:center}
+#legend span{display:inline-flex;align-items:center;gap:5px}
+.dot{width:10px;height:3px;border-radius:2px;display:inline-block}
+</style>
+<div id="tip"></div>
+<div id="top"></div>
+<div id="help">drag = pan · wheel = zoom · click a node for details · lit = ready, dim = not yet built</div>
+<div id="legend">
+  <span><i class="dot" style="background:#56c8e8"></i>L (Light)</span>
+  <span><i class="dot" style="background:#e86b4a"></i>H (Heavy)</span>
+  <span><i class="dot" style="background:#f0c44d"></i>Conditional (Trip-Only)</span>
+</div>
+<div id="side"><span id="x" onclick="side.classList.remove('open')">✕</span><div id="sc"></div></div>
+<svg id="sv"><defs>
+  <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs><g id="sky"></g><g id="vp"></g></svg>
+
+<script>
+window.COMBO_TREES = {
+  updated: "2026-12-18",
+  universal_rules: [
+    "L = Light Attack · H = Heavy Attack",
+    "Universal Trip Attack: every playable character has a signature low spinning Trip Attack that knocks enemies off their feet and unlocks conditional Trip-only heavy finishers.",
+    "Pipeline SOP: D:/AI/anims/saya/kling_mocap/PIPELINE_LOCKED.md"
+  ],
+  statuses: {
+    godot:     { c: "#4fd08a", fill: "#17402c", glow: 1, t: "In Godot" },
+    cascadeur: { c: "#e0a93a", fill: "#42330f", glow: 1, t: "Cascadeur Ready" },
+    mocap:     { c: "#5b8ce0", fill: "#142240", glow: 1, t: "Mocap In Progress" },
+    missing:   { c: "#7c8089", fill: "#16181d", glow: 0, t: "Not Built" }
+  },
+  characters: [
+    {
+      id: "saya",
+      name: "Saya",
+      weapon: "Katana (Two-Handed)",
+      icon: "⚔",
+      rig: "saya v2 (D:/AI/anims/saya/cascadeur/saya_v2_katana_rig.casc)",
+      mannequin: "D:/AI/anims/saya/kling_mocap/saya_v2_mannequin_battle_idle.png",
+      nodes: [
+        {
+          id: "idle", parent: null, input: "IDLE", name: "Combat Idle", role: "Root Stance", icon: "🥋",
+          col: 0, row: 0, status: "cascadeur",
+          condition: "Default armed guard stance",
+          branch_frame: "saya_v2_mannequin_battle_idle.png (1280×720, 1:1 Saya proportions)",
+          casc: "D:/AI/anims/saya/cascadeur/saya_v2_combat_idle_start.casc",
+          video: "—",
+          glb: "D:/AI/research/saya_battle_anims/idle_walk/saya_combat_idle_v2.blend",
+          done: ["Exact Saya v2 combat idle pose", "Master 1:1 Kling Start/End mannequin verified"],
+          missing: []
+        },
+        {
+          id: "L1", parent: "idle", edge_type: "L", edge_label: "L", input: "L", name: "Flash Kesa-Giri", role: "Light Opener", icon: "⚡",
+          col: 1, row: 0, status: "cascadeur",
+          condition: "Always available from Combat Idle",
+          branch_frame: "Post-L1 branch: kling_saya_branch1_heavy_start_f40.png (f40@24fps / f50@30fps)",
+          casc: "D:/AI/anims/saya/cascadeur/saya_v2_kling_anime_combo1_solid.casc (f0..50)",
+          video: "D:/AI/anims/saya/kling_mocap/kling_saya_combo1_anime.mp4",
+          glb: "Pending split & Godot export",
+          done: ["Full-SAM FlowHMR + Toyxyz + 3D neon-orange katana tracker", "65% forearm swing-twist + chest-safe 2H grip", "28 LINEAR keyframes, zero dangle"],
+          missing: ["Split clip & export GLB to Godot"]
+        },
+        {
+          id: "L2", parent: "L1", edge_type: "L", edge_label: "L", input: "L-L", name: "Whip-Fast Kiriage", role: "Rising Diagonal Slash", icon: "↗",
+          col: 2, row: -0.95, status: "cascadeur",
+          condition: "Chains after L1",
+          branch_frame: "Post-L2 branch frame to be extracted from kling_saya_combo1_anime.mp4 for L-L-H",
+          casc: "D:/AI/anims/saya/cascadeur/saya_v2_kling_anime_combo1_solid.casc (f50..90)",
+          video: "D:/AI/anims/saya/kling_mocap/kling_saya_combo1_anime.mp4",
+          glb: "Pending split & Godot export",
+          done: ["Mocap + 3D weapon tracking + locked 2H grip in Cascadeur"],
+          missing: ["Extract post-L2 frame for L-L-H branch", "Split clip & export GLB to Godot"]
+        },
+        {
+          id: "LLL", parent: "L2", edge_type: "L", edge_label: "L", input: "L-L-L", name: "Horizontal Do-Giri", role: "Light Finisher", icon: "💨",
+          col: 3, row: -1.55, status: "cascadeur",
+          condition: "Standard 3-hit light combo finisher → recovers to Combat Idle",
+          branch_frame: "Recovers directly to saya_v2_mannequin_battle_idle.png",
+          casc: "D:/AI/anims/saya/cascadeur/saya_v2_kling_anime_combo1_solid.casc (f90..180)",
+          video: "D:/AI/anims/saya/kling_mocap/kling_saya_combo1_anime.mp4",
+          glb: "Pending split & Godot export",
+          done: ["Full 3-hit L-L-L verified in Cascadeur", "Both hands + 30 fingers + zero overshoot"],
+          missing: ["Split clip & export GLB to Godot"]
+        },
+        {
+          id: "LLH", parent: "L2", edge_type: "H", edge_label: "H", input: "L-L-H", name: "Heavy Finisher (TBD)", role: "Heavy Branch Finisher", icon: "🔥",
+          col: 3, row: -0.35, status: "missing",
+          condition: "Branches after L2 (Whip-Fast Kiriage) → recovers to Combat Idle",
+          branch_frame: "NEXT: extract crisp post-L2 frame from kling_saya_combo1_anime.mp4",
+          casc: "Not built yet",
+          video: "Not generated yet",
+          glb: "Not built yet",
+          done: [],
+          missing: ["Extract post-L2 Start Frame", "Generate Kling 4.5 Heavy Finisher clip", "Run Colab FlowHMR + 3D weapon tracker → Cascadeur"]
+        },
+        {
+          id: "LH", parent: "L1", edge_type: "H", edge_label: "H", input: "L-H", name: "360° Spinning Trip Attack", role: "Universal Trip Attack", icon: "🌀",
+          col: 2, row: 1.05, status: "cascadeur",
+          condition: "Branches after L1 (f40@24fps) · Knocks enemy off feet (applies TRIPPED state)",
+          branch_frame: "Started from kling_saya_branch1_heavy_start_f40.png",
+          casc: "D:/AI/anims/saya/cascadeur/saya_v2_kling_branch1_heavy.casc (f0..35)",
+          video: "D:/AI/anims/saya/kling_mocap/kling_saya_branch1_heavy.mp4",
+          glb: "Pending split & Godot export",
+          done: ["First-try zero-issue locked pipeline run (user approved)", "lh_avg=0.95cm, min_elbow_fwd=+3.7cm, 24 LINEAR keys"],
+          missing: ["Split clip & export GLB to Godot", "Wire Trip state trigger in Godot CombatDirector"]
+        },
+        {
+          id: "LHH", parent: "LH", edge_type: "COND", edge_label: "H · IF TRIPPED", input: "L-H-H", name: "Jumping Helm-Breaker Slam", role: "Trip-Only Heavy Finisher", icon: "💥",
+          col: 3, row: 1.05, status: "cascadeur",
+          condition: "CONDITIONAL: Only triggers if the enemy was TRIPPED by L-H!",
+          branch_frame: "Recovers directly to saya_v2_mannequin_battle_idle.png",
+          casc: "D:/AI/anims/saya/cascadeur/saya_v2_kling_branch1_heavy.casc (f35..120)",
+          video: "D:/AI/anims/saya/kling_mocap/kling_saya_branch1_heavy.mp4",
+          glb: "Pending split & Godot export",
+          done: ["Mid-air arched-back leap + thunderous low-crouch slam verified (user approved)", "Zero chest clipping, all 6 constraints locked"],
+          missing: ["Split clip & export GLB to Godot", "Wire conditional enemy_tripped check in Godot"]
+        }
+      ]
+    },
+    {
+      id: "template",
+      name: "Next Character (Template)",
+      weapon: "Any Weapon Type",
+      icon: "🛡",
+      rig: "TBD — build 1:1 proportioned neon-orange mannequin first",
+      mannequin: "TBD",
+      nodes: [
+        { id: "idle", parent: null, input: "IDLE", name: "Combat Idle", role: "Root Stance", icon: "🧍", col: 0, row: 0, status: "missing", condition: "Base armed stance", branch_frame: "—", casc: "—", video: "—", glb: "—", done: [], missing: ["Build 1:1 proportioned mannequin"] },
+        { id: "L1", parent: "idle", edge_type: "L", edge_label: "L", input: "L", name: "Light 1", role: "Light Opener", icon: "⚡", col: 1, row: 0, status: "missing", condition: "From Idle", branch_frame: "—", casc: "—", video: "—", glb: "—", done: [], missing: ["Generate L-L-L clip"] },
+        { id: "L2", parent: "L1", edge_type: "L", edge_label: "L", input: "L-L", name: "Light 2", role: "Light Chain", icon: "↗", col: 2, row: -0.95, status: "missing", condition: "From L1", branch_frame: "—", casc: "—", video: "—", glb: "—", done: [], missing: ["Generate L-L-L clip"] },
+        { id: "LLL", parent: "L2", edge_type: "L", edge_label: "L", input: "L-L-L", name: "Light Finisher", role: "Light Finisher", icon: "💨", col: 3, row: -1.55, status: "missing", condition: "From L2", branch_frame: "—", casc: "—", video: "—", glb: "—", done: [], missing: ["Generate L-L-L clip"] },
+        { id: "LLH", parent: "L2", edge_type: "H", edge_label: "H", input: "L-L-H", name: "Heavy Branch Finisher", role: "Heavy Finisher", icon: "🔥", col: 3, row: -0.35, status: "missing", condition: "From L2", branch_frame: "—", casc: "—", video: "—", glb: "—", done: [], missing: ["Generate L-L-H branch"] },
+        { id: "LH", parent: "L1", edge_type: "H", edge_label: "H", input: "L-H", name: "Signature Trip Attack", role: "Universal Trip Attack", icon: "🌀", col: 2, row: 1.05, status: "missing", condition: "Every character has a low Trip Attack", branch_frame: "—", casc: "—", video: "—", glb: "—", done: [], missing: ["Generate L-H-H branch"] },
+        { id: "LHH", parent: "LH", edge_type: "COND", edge_label: "H · IF TRIPPED", input: "L-H-H", name: "Trip-Only Heavy Finisher", role: "Trip Punish", icon: "💥", col: 3, row: 1.05, status: "missing", condition: "Only triggers if enemy is tripped", branch_frame: "—", casc: "—", video: "—", glb: "—", done: [], missing: ["Generate L-H-H branch"] }
+      ]
+    }
+  ]
+};
+
+const D = window.COMBO_TREES, ST = D.statuses;
+const side = document.getElementById('side'), sc = document.getElementById('sc'), vp = document.getElementById('vp'), sv = document.getElementById('sv'), tip = document.getElementById('tip');
+const NS = 'http://www.w3.org/2000/svg';
+let curCharId = D.characters[0].id;
+let on = new Set(Object.keys(ST));
+let tx = 0, ty = 0, scv = 1;
+
+function el(t, a, p) { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+function esc(s) { return String(s ?? '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); }
+function hex(cx, cy, r) { let p = []; for (let i = 0; i < 6; i++) { const a = Math.PI / 3 * i - Math.PI / 2; p.push((cx + Math.cos(a) * r).toFixed(1) + ',' + (cy + Math.sin(a) * r).toFixed(1)); } return p.join(' '); }
+function pill(g, x, y, txt, col, fs) {
+  const w = txt.length * fs * 0.58 + 16;
+  el('rect', { class: 'pill', x: x - w / 2, y: y - fs, width: w, height: fs + 9, rx: (fs + 9) / 2, stroke: col || '#ffffff22' }, g);
+  const l = el('text', { class: 'lbl', x: x, y: y + 2, style: 'font-size:' + fs + 'px;fill:' + (col || '#e9dfc4') }, g);
+  l.textContent = txt;
+}
+
+function sky() {
+  const s = document.getElementById('sky'); s.innerHTML = '';
+  let r = 11; const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < 240; i++) el('circle', { cx: (rnd() - .5) * 3200, cy: (rnd() - .5) * 2200, r: rnd() * 1.5 + .3, fill: '#fff', opacity: rnd() * .45 + .1 }, s);
+  [180, 380, 580, 780].forEach((R, i) => el('circle', { cx: -320, cy: 0, r: R, fill: 'none', stroke: '#c9a85a', opacity: .10 - i * .018, 'stroke-dasharray': i % 2 ? '3 10' : 'none', 'stroke-width': 1.2 }, s));
+}
+
+function edgeColor(t) {
+  if (t === 'L') return '#56c8e8';
+  if (t === 'H') return '#e86b4a';
+  if (t === 'COND') return '#f0c44d';
+  return '#8a8573';
+}
+
+function draw() {
+  const ch = D.characters.find(c => c.id === curCharId) || D.characters[0];
+  vp.innerHTML = ''; sky();
+  const eg = el('g', {}, vp), ng = el('g', {}, vp);
+
+  const colX = c => -390 + c * 265;
+  const rowY = r => r * 170;
+  const pos = {};
+  ch.nodes.forEach(n => { pos[n.id] = { x: colX(n.col), y: rowY(n.row), r: n.id === 'idle' ? 40 : 30, n }; });
+
+  // Draw edges
+  ch.nodes.forEach(n => {
+    if (!n.parent || !pos[n.parent]) return;
+    const A = pos[n.parent], B = pos[n.id];
+    const lit = n.status === 'godot' || n.status === 'cascadeur';
+    const col = edgeColor(n.edge_type);
+    const mx = (A.x + B.x) / 2;
+    const d = `M${A.x},${A.y} C${mx},${A.y} ${mx},${B.y} ${B.x},${B.y}`;
+    if (lit) el('path', { d, class: 'edge', stroke: col, 'stroke-width': 9, opacity: .16, filter: 'url(#glow)' }, eg);
+    el('path', {
+      d, class: 'edge',
+      stroke: lit ? col : '#383d52',
+      'stroke-width': lit ? 3.4 : 2,
+      opacity: lit ? .95 : .65,
+      'stroke-dasharray': n.edge_type === 'COND' ? '8 6' : (lit ? '' : '4 6')
+    }, eg);
+    // Edge label badge
+    const lx = (A.x + B.x) / 2, ly = (A.y + B.y) / 2 - 12;
+    if (n.edge_label) pill(eg, lx, ly, n.edge_label, lit ? col : '#6e7385', 10.5);
+  });
+
+  // Draw nodes
+  ch.nodes.forEach(n => {
+    const P = pos[n.id], st = ST[n.status] || ST.missing, vis = on.has(n.status);
+    const g = el('g', { class: 'node', opacity: vis ? 1 : .14 }, ng);
+    g.onclick = () => show(ch, n);
+    g.onmousemove = e => {
+      tip.style.display = 'block';
+      tip.style.left = (e.clientX + 14) + 'px';
+      tip.style.top = (e.clientY + 14) + 'px';
+      tip.innerHTML = `<b>${esc(n.input)} · ${esc(n.name)}</b><br><span style="color:${st.c}">${st.t}</span> · ${esc(n.role)}<br><small style="color:#c9a85a">${esc(n.condition)}</small>`;
+    };
+    g.onmouseleave = () => { tip.style.display = 'none'; };
+
+    if (n.id === 'idle') {
+      el('circle', { cx: P.x, cy: P.y, r: 50, fill: 'none', stroke: '#c9a85a', 'stroke-width': 1.4, 'stroke-dasharray': '3 6', opacity: .75 }, g);
+      el('circle', { cx: P.x, cy: P.y, r: 42, fill: '#2a200b', stroke: '#f0d9a0', 'stroke-width': 3.5, filter: 'url(#glow)', class: 'ring' }, g);
+      const t = el('text', { x: P.x, y: P.y + 10, 'text-anchor': 'middle', style: 'font-size:28px' }, g); t.textContent = n.icon;
+      pill(g, P.x, P.y + 62, n.name, '#f0d9a0', 12.5);
+      return;
+    }
+
+    if (st.glow) el('polygon', { points: hex(P.x, P.y, P.r + 7), fill: st.c, opacity: .13, filter: 'url(#glow)' }, g);
+    el('polygon', { class: 'ring', points: hex(P.x, P.y, P.r + 2), fill: st.fill, stroke: st.c, 'stroke-width': 3.5, 'stroke-linejoin': 'round' }, g);
+    el('polygon', { points: hex(P.x, P.y, P.r - 5), fill: 'none', stroke: st.c, 'stroke-width': .9, opacity: .45 }, g);
+    const t = el('text', { x: P.x, y: P.y + 8, 'text-anchor': 'middle', style: 'font-size:22px;opacity:' + (n.status === 'missing' ? .55 : 1) }, g);
+    t.textContent = n.icon || '●';
+
+    // Input combo pill ABOVE node
+    pill(g, P.x, P.y - P.r - 10, n.input, edgeColor(n.edge_type), 11);
+    // Move name pill BELOW node
+    pill(g, P.x, P.y + P.r + 22, n.name, n.status === 'missing' ? '#8c909c' : '#f0e6c8', 11.5);
+  });
+
+  // Top bar
+  const attackNodes = ch.nodes.filter(n => n.id !== 'idle');
+  const ready = attackNodes.filter(n => n.status === 'godot' || n.status === 'cascadeur').length;
+  const pct = Math.round(100 * ready / Math.max(1, attackNodes.length));
+  const cnt = {}; Object.keys(ST).forEach(k => cnt[k] = attackNodes.filter(x => x.status === k).length);
+
+  document.getElementById('top').innerHTML =
+    `<b style="font-size:17px;color:#f0d9a0;letter-spacing:1px">PROJECT1 · COMBO TREES</b>` +
+    `<span style="color:#c9a85a;font-family:system-ui;font-size:12px">${ready}/${attackNodes.length} lit (${pct}%)</span>` +
+    `<span class="sep"></span>` +
+    D.characters.map(c => `<span class="chip char ${c.id === curCharId ? 'active' : ''}" onclick="setChar('${c.id}')">${c.icon} ${esc(c.name)}</span>`).join('') +
+    `<span class="sep"></span>` +
+    Object.keys(ST).map(k => `<span class="chip ${on.has(k) ? '' : 'off'}" style="background:${ST[k].fill};color:${ST[k].c};border-color:${ST[k].c}88" onclick="tog('${k}')">${ST[k].t} (${cnt[k]})</span>`).join('');
+
+  applyTf();
+}
+
+function show(ch, n) {
+  const st = ST[n.status] || ST.missing;
+  sc.innerHTML = `
+    <h2>${esc(n.name)}</h2>
+    <div class="sub">${esc(ch.name)} · ${esc(ch.weapon)} · <b>${esc(n.input)}</b></div>
+    <div><span class="badge" style="background:${st.fill};color:${st.c};border:1px solid ${st.c}">${st.t}</span><span class="badge" style="background:#ffffff14;color:#e6dfcf">${esc(n.role)}</span></div>
+    <div class="k">Trigger / Condition</div><div>${esc(n.condition)}</div>
+    <div class="k">Branch Start Frame</div><div><code>${esc(n.branch_frame)}</code></div>
+    <div class="k">Cascadeur File</div><div><code>${esc(n.casc)}</code></div>
+    <div class="k">Source Video</div><div><code>${esc(n.video)}</code></div>
+    <div class="k">Godot GLB</div><div><code>${esc(n.glb)}</code></div>
+    ${n.done && n.done.length ? `<div class="k">Verified / Done</div><ul>${n.done.map(x => `<li>✓ ${esc(x)}</li>`).join('')}</ul>` : ''}
+    ${n.missing && n.missing.length ? `<div class="k">Missing / Next</div><ul>${n.missing.map(x => `<li style="color:#e89b6b">✖ ${esc(x)}</li>`).join('')}</ul>` : ''}
+    <div class="k">Character Rig</div><div><code>${esc(ch.rig)}</code></div>
+    <div class="k">Updated</div><div>${esc(D.updated)}</div>
+  `;
+  side.classList.add('open');
+}
+
+function setChar(id) { curCharId = id; side.classList.remove('open'); resetView(); draw(); }
+function tog(k) { on.has(k) ? on.delete(k) : on.add(k); draw(); }
+function applyTf() {
+  const tf = `translate(${tx} ${ty}) scale(${scv})`;
+  vp.setAttribute('transform', tf);
+  document.getElementById('sky').setAttribute('transform', tf);
+}
+function resetView() { tx = window.innerWidth / 2; ty = window.innerHeight / 2; scv = Math.min(1, (window.innerWidth - 120) / 1080); }
+
+// Pan & Zoom
+let drag = null;
+sv.addEventListener('mousedown', e => { if (e.target.closest('.node')) return; drag = { x: e.clientX - tx, y: e.clientY - ty }; sv.classList.add('dragging'); });
+window.addEventListener('mousemove', e => { if (!drag) return; tx = e.clientX - drag.x; ty = e.clientY - drag.y; applyTf(); });
+window.addEventListener('mouseup', () => { drag = null; sv.classList.remove('dragging'); });
+sv.addEventListener('wheel', e => {
+  e.preventDefault();
+  const f = e.deltaY < 0 ? 1.12 : 0.89;
+  const ns = Math.max(0.35, Math.min(2.4, scv * f));
+  tx = e.clientX - (e.clientX - tx) * (ns / scv);
+  ty = e.clientY - (e.clientY - ty) * (ns / scv);
+  scv = ns; applyTf();
+}, { passive: false });
+window.addEventListener('resize', () => { resetView(); applyTf(); });
+
+resetView();
+draw();
+</script>
