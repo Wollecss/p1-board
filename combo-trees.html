@@ -148,10 +148,10 @@ window.COMBO_TREES = {
           col: 1, row: 2.15, status: "cascadeur",
           condition: "Heavy opener directly from Combat Idle · High coiled wind-up into crushing vertical overhead cleave",
           branch_frame: "Started from visor-equipped saya_v2_mannequin_battle_idle.png (Kling 4.5 Preview 480p, 7s)",
-          casc: "D:/AI/anims/saya/cascadeur/saya_v2_kling_hhh_heavy_final.casc (f0..80, 32 LINEAR keys)",
+          casc: "D:/AI/anims/saya/cascadeur/saya_v2_kling_hhh_heavy_clean.casc (f0..80, 32 LINEAR keys)",
           video: "D:/AI/anims/saya/kling_mocap/kling_saya_hhh_heavy_v2.mp4",
           glb: "Pending split & Godot export",
-          done: ["Regenerated with V1 forward-facing visor mannequin (Kling 4.5 Preview 480p 7s)", "94.1% neon-orange blade tracking (159/169 frames), pole-fixed + 84% 2H reach budget", "0/32 keys over reach, lh_avg=1.41cm, min_elbow_fwd=+9.9cm"],
+          done: ["Regenerated with V1 forward-facing visor mannequin (Kling 4.5 Preview 480p 7s)", "User-polished shoulders/arms + 2-pass locked grips & 30 fingers", "Post-H1 branch frame extracted: kling_saya_branch3_hll_start_f52.png"],
           missing: ["Split clip & export GLB to Godot"]
         },
         {
@@ -159,21 +159,43 @@ window.COMBO_TREES = {
           col: 2, row: 2.15, status: "cascadeur",
           condition: "Chains from H1 knee-height impact freeze · Explosive low-to-high gyaku-kesa diagonal uppercut",
           branch_frame: "Continuous from H1 in kling_saya_hhh_heavy_v2.mp4",
-          casc: "D:/AI/anims/saya/cascadeur/saya_v2_kling_hhh_heavy_final.casc (f80..125, 32 LINEAR keys)",
+          casc: "D:/AI/anims/saya/cascadeur/saya_v2_kling_hhh_heavy_clean.casc (f80..125, 32 LINEAR keys)",
           video: "D:/AI/anims/saya/kling_mocap/kling_saya_hhh_heavy_v2.mp4",
           glb: "Pending split & Godot export",
-          done: ["H1 overhead wind-up lifted above head (min_head=10.31cm across all 211 frames)", "lh_avg=1.41cm, min_elbow_fwd=+9.9cm, 30 idle finger curls locked"],
+          done: ["User-polished shoulders/arms + 2-pass locked grips (fwd->pom=+1.00) & 30 fingers", "Combat Eye-Lock aimed straight at target"],
           missing: ["Split clip & export GLB to Godot"]
         },
         {
           id: "H3", parent: "H2", edge_type: "H", edge_label: "H", input: "H-H-H", name: "Full-Torque Execution Cleave", role: "Heavy Finisher", icon: "💥",
           col: 3, row: 2.15, status: "cascadeur",
           condition: "Full 3-hit Heavy Posture-Breaker finisher · Deep warrior lunge execution slash → zanshin hold → recovers to Combat Idle",
-          branch_frame: "Recovers directly to V1 visor-equipped saya_v2_mannequin_battle_idle.png",
-          casc: "D:/AI/anims/saya/cascadeur/saya_v2_kling_hhh_heavy_final.casc (f125..210, 32 LINEAR keys)",
+          branch_frame: "Recovers directly to trackable-face saya_v2_mannequin_battle_idle.png",
+          casc: "D:/AI/anims/saya/cascadeur/saya_v2_kling_hhh_heavy_clean.casc (f125..210, 32 LINEAR keys)",
           video: "D:/AI/anims/saya/kling_mocap/kling_saya_hhh_heavy_v2.mp4",
           glb: "Pending split & Godot export",
-          done: ["Full 7s H-H-H Samurai Posture-Breaker (Ichimonji Triple) verified in Cascadeur", "Zero head/chest clipping, all 6 constraints + LINEAR interpolation locked"],
+          done: ["Full 7s H-H-H Samurai Posture-Breaker (Ichimonji Triple) approved in Cascadeur", "Zero head/chest clipping, all 6 constraints + LINEAR interpolation locked"],
+          missing: ["Split clip & export GLB to Godot"]
+        },
+        {
+          id: "HL", parent: "H1", edge_type: "L", edge_label: "L", input: "H-L", name: "Rising Swallow Flick", role: "Fast Poise-Break Counter", icon: "⚡",
+          col: 2, row: 3.25, status: "cascadeur",
+          condition: "Branches after H1 low knee-height stop (f52@24fps / f65@30fps) · Blistering upward reverse-flick slash",
+          branch_frame: "Started from kling_saya_branch3_hll_start_f52.png",
+          casc: "D:/AI/anims/saya/cascadeur/saya_v2_kling_branch3_hll_swallow.casc (f0..40, 24 LINEAR keys)",
+          video: "D:/AI/anims/saya/kling_mocap/kling_saya_branch3_hll_swallow.mp4",
+          glb: "Pending split & Godot export",
+          done: ["Kling 4.5 Preview 480p 4s -> Colab FlowHMR -> 87.6% blade tracker", "max_rh_twist=37.5°, min_elbow_fwd=+10.2cm, fwd->pom=+1.00 across all 121 frames"],
+          missing: ["Split clip & export GLB to Godot"]
+        },
+        {
+          id: "HLL", parent: "HL", edge_type: "L", edge_label: "L", input: "H-L-L", name: "Swallow's Counter (Razor Cross-Cut)", role: "Fast Counter Finisher", icon: "🌪",
+          col: 3, row: 3.25, status: "cascadeur",
+          condition: "Instant Tsubame-Gaeshi downward cross-cut finisher → agile hop back to Combat Idle",
+          branch_frame: "Recovers directly to trackable-face saya_v2_mannequin_battle_idle.png",
+          casc: "D:/AI/anims/saya/cascadeur/saya_v2_kling_branch3_hll_swallow.casc (f40..120, 24 LINEAR keys)",
+          video: "D:/AI/anims/saya/kling_mocap/kling_saya_branch3_hll_swallow.mp4",
+          glb: "Pending split & Godot export",
+          done: ["2-pass Constraint 0->1 grip lock + 30 fingers + Combat Eye-Lock", "Zero hyperextended elbows (max_R=152.9°, max_L=131.1°), min_head=10.86cm"],
           missing: ["Split clip & export GLB to Godot"]
         }
       ]
