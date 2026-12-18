@@ -142,6 +142,39 @@ window.COMBO_TREES = {
           glb: "Pending split & Godot export",
           done: ["Mid-air arched-back leap + thunderous low-crouch slam verified (user approved)", "Zero chest clipping, all 6 constraints locked"],
           missing: ["Split clip & export GLB to Godot", "Wire conditional enemy_tripped check in Godot"]
+        },
+        {
+          id: "H1", parent: "idle", edge_type: "H", edge_label: "H", input: "H", name: "Ichimonji Overhead Split", role: "Heavy Opener", icon: "⚔",
+          col: 1, row: 2.15, status: "cascadeur",
+          condition: "Heavy opener directly from Combat Idle · High coiled wind-up into crushing vertical overhead cleave",
+          branch_frame: "Started from visor-equipped saya_v2_mannequin_battle_idle.png (Kling 4.5 Preview 480p, 7s)",
+          casc: "D:/AI/anims/saya/cascadeur/saya_v2_kling_hhh_heavy.casc (f0..80, 32 LINEAR keys)",
+          video: "D:/AI/anims/saya/kling_mocap/kling_saya_hhh_heavy.mp4",
+          glb: "Pending split & Godot export",
+          done: ["Autonomous Kling 4.5 MCP -> Drive -> Colab FlowHMR -> Cascadeur run", "99.4% neon-orange blade tracking (168/169 frames, c=1.00)", "max_rh_drift=0.83cm, max_lh_drift=1.84cm, min_head=18.39cm"],
+          missing: ["Split clip & export GLB to Godot"]
+        },
+        {
+          id: "H2", parent: "H1", edge_type: "H", edge_label: "H", input: "H-H", name: "Ground-Scraping Rising Uppercut", role: "Heavy Posture-Breaker", icon: "⬆",
+          col: 2, row: 2.15, status: "cascadeur",
+          condition: "Chains from H1 knee-height impact freeze · Explosive low-to-high gyaku-kesa diagonal uppercut",
+          branch_frame: "Continuous from H1 in kling_saya_hhh_heavy.mp4",
+          casc: "D:/AI/anims/saya/cascadeur/saya_v2_kling_hhh_heavy.casc (f80..125, 32 LINEAR keys)",
+          video: "D:/AI/anims/saya/kling_mocap/kling_saya_hhh_heavy.mp4",
+          glb: "Pending split & Godot export",
+          done: ["Overhead arc clearance fixed (min_head=18.39cm across all 211 frames)", "lh_avg=1.61cm, min_elbow_fwd=+8.1cm, 30 idle finger curls locked"],
+          missing: ["Split clip & export GLB to Godot"]
+        },
+        {
+          id: "H3", parent: "H2", edge_type: "H", edge_label: "H", input: "H-H-H", name: "Full-Torque Execution Cleave", role: "Heavy Finisher", icon: "💥",
+          col: 3, row: 2.15, status: "cascadeur",
+          condition: "Full 3-hit Heavy Posture-Breaker finisher · Deep warrior lunge execution slash → zanshin hold → recovers to Combat Idle",
+          branch_frame: "Recovers directly to visor-equipped saya_v2_mannequin_battle_idle.png",
+          casc: "D:/AI/anims/saya/cascadeur/saya_v2_kling_hhh_heavy.casc (f125..210, 32 LINEAR keys)",
+          video: "D:/AI/anims/saya/kling_mocap/kling_saya_hhh_heavy.mp4",
+          glb: "Pending split & Godot export",
+          done: ["Full 7s H-H-H Samurai Posture-Breaker (Ichimonji Triple) verified in Cascadeur", "Zero head/chest clipping, all 6 constraints + LINEAR interpolation locked"],
+          missing: ["Split clip & export GLB to Godot"]
         }
       ]
     },

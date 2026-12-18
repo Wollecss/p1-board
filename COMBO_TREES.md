@@ -20,6 +20,9 @@ flowchart LR
     L2 --> LLH["H3: Piercing Tsuki Lunge Thrust<br/>✅ L-L-H"]
     L1 --> H2["H2: 360° Spinning Trip Attack<br/>✅ L-H"]
     H2 -->|"enemy TRIPPED only"| LHH["H3: Jumping Helm-Breaker Slam<br/>✅ L-H-H"]
+    Idle --> HB1["H1: Ichimonji Overhead Split<br/>✅ H"]
+    HB1 --> HB2["H2: Ground-Scraping Rising Uppercut<br/>✅ H-H"]
+    HB2 --> HHH["H3: Full-Torque Execution Cleave<br/>✅ H-H-H"]
 ```
 
 | Combo | Moves | Trigger / Condition | Status | Branch Start Frame | Cascadeur File | Source Video | Godot GLB |
@@ -27,10 +30,10 @@ flowchart LR
 | **`L-L-L`** | Flash Kesa-Giri → Whip Kiriage → Horizontal Do-Giri | Standard 3-hit light chain | ✅ Cascadeur ready | `saya_v2_mannequin_battle_idle.png` | `D:/AI/anims/saya/cascadeur/saya_v2_kling_anime_combo1_solid.casc` (`0..180`, 28 keys) | `kling_saya_combo1_anime.mp4` | ⬜ Pending export |
 | **`L-H-H`** | Flash Kesa-Giri → **360° Low Trip Attack** → **Jumping Helm-Breaker Slam** | **Last `H` only triggers if enemy is tripped** | ✅ Cascadeur ready (user approved) | `kling_saya_branch1_heavy_start_f40.png` (after `L1`, `f40@24fps` / `f50@30fps`) | `D:/AI/anims/saya/cascadeur/saya_v2_kling_branch1_heavy.casc` (`0..120`, 24 keys) | `kling_saya_branch1_heavy.mp4` | ⬜ Pending export |
 | **`L-L-H`** | Flash Kesa-Giri → Whip Kiriage → **Piercing Tsuki Lunge Thrust** | Branches after `L2` (`f60@24fps` / `f75@30fps`) · Guard-breaker | ✅ Cascadeur ready | `kling_saya_branch2_llh_start_f60.png` | `D:/AI/anims/saya/cascadeur/saya_v2_kling_branch2_llh_tsuki.casc` (`0..90`, 20 keys) | `kling_saya_branch2_llh_tsuki.mp4` | ⬜ Pending export |
+| **`H-H-H`** | **Ichimonji Overhead Split** → **Ground-Scraping Rising Uppercut** → **Full-Torque Execution Cleave** | Heavy 3-hit Posture-Breaker chain directly from Combat Idle (`7s`, Kling 4.5 Preview `480p`) | ✅ Cascadeur ready | `saya_v2_mannequin_battle_idle.png` (visor master) | `D:/AI/anims/saya/cascadeur/saya_v2_kling_hhh_heavy.casc` (`0..210`, 32 keys) | `kling_saya_hhh_heavy.mp4` | ⬜ Pending export |
 
 ### Planned / Future Saya Branches
-- **`H` (Standalone Heavy Opener):** TBD
-- **`H-H` / `H-L`:** TBD
+- **`H-L` / `H-H-L`:** Heavy-into-Light feint/cancel branches (TBD)
 
 ---
 
