@@ -111,15 +111,15 @@ window.COMBO_TREES = {
           missing: ["Split clip & export GLB to Godot"]
         },
         {
-          id: "LLH", parent: "L2", edge_type: "H", edge_label: "H", input: "L-L-H", name: "Heavy Finisher (TBD)", role: "Heavy Branch Finisher", icon: "🔥",
-          col: 3, row: -0.35, status: "missing",
-          condition: "Branches after L2 (Whip-Fast Kiriage) → recovers to Combat Idle",
-          branch_frame: "NEXT: extract crisp post-L2 frame from kling_saya_combo1_anime.mp4",
-          casc: "Not built yet",
-          video: "Not generated yet",
-          glb: "Not built yet",
-          done: [],
-          missing: ["Extract post-L2 Start Frame", "Generate Kling 4.5 Heavy Finisher clip", "Run Colab FlowHMR + 3D weapon tracker → Cascadeur"]
+          id: "LLH", parent: "L2", edge_type: "H", edge_label: "H", input: "L-L-H", name: "Piercing Tsuki Lunge Thrust", role: "Guard-Breaker Thrust", icon: "🔥",
+          col: 3, row: -0.35, status: "cascadeur",
+          condition: "Branches after L2 (f60@24fps / f75@30fps) · High-reach single-target guard-breaker → recovers to Combat Idle",
+          branch_frame: "kling_saya_branch2_llh_start_f60.png (f60@24fps / f75@30fps)",
+          casc: "D:/AI/anims/saya/cascadeur/saya_v2_kling_branch2_llh_tsuki.casc (0..90, 20 LINEAR keys)",
+          video: "D:/AI/anims/saya/kling_mocap/kling_saya_branch2_llh_tsuki.mp4",
+          glb: "Pending split & Godot export",
+          done: ["100% neon-orange blade tracking (73/73 frames, c=1.00)", "max_rh_twist=46.7°, lh_avg=2.01cm, min_elbow_fwd=+8.8cm", "Full-extension piercing lunge verified in Cascadeur (20 LINEAR keys)"],
+          missing: ["Split clip & export GLB to Godot"]
         },
         {
           id: "LH", parent: "L1", edge_type: "H", edge_label: "H", input: "L-H", name: "360° Spinning Trip Attack", role: "Universal Trip Attack", icon: "🌀",
