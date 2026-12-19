@@ -39,8 +39,20 @@ flowchart LR
 | **`H-L-L`** | Ichimonji Overhead Split → **Rising Swallow Flick** → **Razor Cross-Cut (Swallow's Counter)** | Branches after `H1` (`f52@24fps` / `f65@30fps`) · Fast poise-break punish (`4s`, Kling 4.5 Preview `480p`) | ✅ Cascadeur ready | `kling_saya_branch3_hll_start_f52.png` | `D:/AI/anims/saya/cascadeur/saya_v2_kling_branch3_hll_swallow.casc` (`0..80`, 19 keys) | `kling_saya_branch3_hll_swallow.mp4` | ⬜ Pending export |
 | **`H-L-HOLD H`** | Ichimonji Overhead Split → Rising Swallow Flick → **Heaven-Splitting Kabutowari (Charged)** | **HOLD `H` charge** after `H-L` (`f24@24fps` / `f30@30fps`) · Saya's heaviest leaping guillotine finisher (`5s`, Kling 4.5 Preview `480p`) | ✅ Cascadeur ready | `kling_saya_branch4_hlh_start_f24.png` | `D:/AI/anims/saya/cascadeur/saya_v2_kling_branch4_hlh_kabutowari.casc` (`0..150`, 26 keys) | `kling_saya_branch4_hlh_kabutowari.mp4` | ⬜ Pending export |
 
+### Intermediate Hit → Combat Idle Transitions (Auto-Reset When Combo Stops)
+Every mid-combo hit has its own Cascadeur recovery clip back to canonical battle idle (`saya_v2_kling_hhh_heavy_clean.casc` `f0`) if the player stops pressing buttons:
+
+| Hit | Start Source Frame | Duration | Transition Cascadeur File | Verified |
+| :--- | :--- | :--- | :--- | :--- |
+| **`L1 → Idle`** | `saya_v2_kling_anime_combo1_solid.casc` `f50` | `0..20` (`0.67s`) | `D:/AI/anims/saya/cascadeur/transitions/saya_v2_L1_to_idle.casc` | ✅ `min_head=16.2cm`, `0.00cm` knee err |
+| **`L2 → Idle`** | `saya_v2_kling_anime_combo1_solid.casc` `f75` | `0..20` (`0.67s`) | `D:/AI/anims/saya/cascadeur/transitions/saya_v2_L2_to_idle.casc` | ✅ upright front-chest arc, `0.00cm` knee err |
+| **`L-H (Trip) → Idle`** | `saya_v2_kling_branch1_heavy.casc` `f35` | `0..22` (`0.73s`) | `D:/AI/anims/saya/cascadeur/transitions/saya_v2_LH_trip_to_idle.casc` | ✅ `min_head=26.5cm` (also used if enemy not tripped) |
+| **`H1 → Idle`** | `saya_v2_kling_hhh_heavy_clean.casc` `f65` | `0..24` (`0.80s`) | `D:/AI/anims/saya/cascadeur/transitions/saya_v2_H1_to_idle.casc` | ✅ `min_head=24.2cm`, `0.00cm` knee err |
+| **`H2 → Idle`** | `saya_v2_kling_hhh_heavy_clean.casc` `f100` | `0..24` (`0.80s`) | `D:/AI/anims/saya/cascadeur/transitions/saya_v2_H2_to_idle.casc` | ✅ `min_head=22.8cm`, `0.00cm` knee err |
+| **`H-L → Idle`** | `saya_v2_kling_branch3_hll_swallow.casc` `f30` | `0..20` (`0.67s`) | `D:/AI/anims/saya/cascadeur/transitions/saya_v2_HL_swallow_to_idle.casc` | ✅ `min_head=29.3cm`, `0.00cm` knee err |
+
 ### Planned / Future Saya Branches
-- **All 7 main Saya 3-hit combo branches complete in Cascadeur!** *(Optional: `L-H-L` non-tripped light exit, plus GLB split & Godot CombatDirector wiring.)*
+- **All 7 main Saya 3-hit combo branches + all 6 intermediate hit-to-idle transitions complete in Cascadeur!** *(Next: split & export GLBs to Godot CombatDirector, or start next character.)*
 
 ---
 
