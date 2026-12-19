@@ -189,14 +189,25 @@ window.COMBO_TREES = {
         },
         {
           id: "HLL", parent: "HL", edge_type: "L", edge_label: "L", input: "H-L-L", name: "Swallow's Counter (Razor Cross-Cut)", role: "Fast Counter Finisher", icon: "🌪",
-          col: 3, row: 3.25, status: "cascadeur",
+          col: 3, row: 3.15, status: "cascadeur",
           condition: "Instant Tsubame-Gaeshi downward cross-cut finisher → agile hop back to Combat Idle at f80",
           branch_frame: "Recovers directly to trackable-face saya_v2_mannequin_battle_idle.png",
           casc: "D:/AI/anims/saya/cascadeur/saya_v2_kling_branch3_hll_swallow.casc (f40..80, 19 LINEAR keys)",
           video: "D:/AI/anims/saya/kling_mocap/kling_saya_branch3_hll_swallow.mp4",
           glb: "Pending split & Godot export",
-          done: ["2-pass Constraint 0->1 grip lock + 30 fingers + Combat Eye-Lock", "Zero hyperextended elbows (max_R=152.9°, max_L=131.1°), min_head=10.86cm"],
+          done: ["2-pass Constraint 0->1 grip lock + 30 fingers + Combat Eye-Lock", "Zero hyperextended elbows (max_R=152.9°, max_L=131.1°), trimmed to f80 combat idle"],
           missing: ["Split clip & export GLB to Godot"]
+        },
+        {
+          id: "HLH", parent: "HL", edge_type: "COND", edge_label: "HOLD H", input: "H-L-HOLD H", name: "Heaven-Splitting Kabutowari", role: "Heaviest Charged Finisher", icon: "☄",
+          col: 3, row: 4.15, status: "cascadeur",
+          condition: "HOLD H after H-L (f24@24fps / f30@30fps) · Heavy grounded charge coil → explosive mid-air leap → seismic vertical guillotine slam (Saya's heaviest hit!)",
+          branch_frame: "Started from kling_saya_branch4_hlh_start_f24.png → trackable-face battle idle",
+          casc: "D:/AI/anims/saya/cascadeur/saya_v2_kling_branch4_hlh_kabutowari.casc (0..150, 26 LINEAR keys)",
+          video: "D:/AI/anims/saya/kling_mocap/kling_saya_branch4_hlh_kabutowari.mp4",
+          glb: "Pending split & Godot export",
+          done: ["Kling 4.5 Preview 480p 5s -> Colab FlowHMR -> 93.4% blade tracking (113/121)", "Distinct HOLD H charge coil (f17..34) + high mid-air leap + knee-drop zanshin slam", "2-pass locked grips (fwd->pom=+0.99..+1.00), 30 fingers, Combat Eye-Lock"],
+          missing: ["Split charge/unleash clips & export GLB to Godot", "Wire HOLD H charge input in Godot CombatDirector"]
         }
       ]
     },

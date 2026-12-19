@@ -25,6 +25,7 @@ flowchart LR
     HB2 --> HHH["H3: Full-Torque Execution Cleave<br/>✅ H-H-H"]
     HB1 --> HL["L2: Rising Swallow Flick<br/>✅ H-L"]
     HL --> HLL["L3: Swallow's Counter Cross-Cut<br/>✅ H-L-L"]
+    HL -->|"HOLD H (charge)"| HLH["H3: Heaven-Splitting Kabutowari<br/>✅ H-L-HOLD H"]
 ```
 
 | Combo | Moves | Trigger / Condition | Status | Branch Start Frame | Cascadeur File | Source Video | Godot GLB |
@@ -34,6 +35,7 @@ flowchart LR
 | **`L-L-H`** | Flash Kesa-Giri → Whip Kiriage → **Piercing Tsuki Lunge Thrust** | Branches after `L2` (`f60@24fps` / `f75@30fps`) · Guard-breaker | ✅ Cascadeur ready | `kling_saya_branch2_llh_start_f60.png` | `D:/AI/anims/saya/cascadeur/saya_v2_kling_branch2_llh_tsuki.casc` (`0..90`, 20 keys) | `kling_saya_branch2_llh_tsuki.mp4` | ⬜ Pending export |
 | **`H-H-H`** | **Ichimonji Overhead Split** → **Ground-Scraping Rising Uppercut** → **Full-Torque Execution Cleave** | Heavy 3-hit Posture-Breaker chain directly from Combat Idle (`7s`, Kling 4.5 Preview `480p`) | ✅ Cascadeur ready (user polished) | `saya_v2_mannequin_battle_idle.png` | `D:/AI/anims/saya/cascadeur/saya_v2_kling_hhh_heavy_clean.casc` (`0..210`, 32 keys) | `kling_saya_hhh_heavy_v2.mp4` | ⬜ Pending export |
 | **`H-L-L`** | Ichimonji Overhead Split → **Rising Swallow Flick** → **Razor Cross-Cut (Swallow's Counter)** | Branches after `H1` (`f52@24fps` / `f65@30fps`) · Fast poise-break punish (`4s`, Kling 4.5 Preview `480p`) | ✅ Cascadeur ready | `kling_saya_branch3_hll_start_f52.png` | `D:/AI/anims/saya/cascadeur/saya_v2_kling_branch3_hll_swallow.casc` (`0..80`, 19 keys) | `kling_saya_branch3_hll_swallow.mp4` | ⬜ Pending export |
+| **`H-L-HOLD H`** | Ichimonji Overhead Split → Rising Swallow Flick → **Heaven-Splitting Kabutowari (Charged)** | **HOLD `H` charge** after `H-L` (`f24@24fps` / `f30@30fps`) · Saya's heaviest leaping guillotine finisher (`5s`, Kling 4.5 Preview `480p`) | ✅ Cascadeur ready | `kling_saya_branch4_hlh_start_f24.png` | `D:/AI/anims/saya/cascadeur/saya_v2_kling_branch4_hlh_kabutowari.casc` (`0..150`, 26 keys) | `kling_saya_branch4_hlh_kabutowari.mp4` | ⬜ Pending export |
 
 ### Planned / Future Saya Branches
 - **`H-H-L`:** Heavy-Heavy-Light feint/cancel finisher (TBD)
