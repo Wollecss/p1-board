@@ -54,7 +54,8 @@ Every mid-combo hit has its own Cascadeur recovery clip back to canonical battle
 ### Magic / Spell Casting Animations (From Combat Idle)
 | Spell Type | Description | Duration | Status | Cascadeur File | Source Video |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Short Spell Cast (*Kuji-in* Seal)** | Lowers katana slightly in right hand, raises left hand in two-finger *Kuji-in* spell seal (index + middle straight up, ring + pinky curled, thumb tucked), returns to combat idle | `0..36` (`1.20s` @ 30fps, 10 `LINEAR` keys) | ✅ Cascadeur ready (Video-vs-Casc + macro hand seal verified) | `D:/AI/anims/saya/cascadeur/saya_v2_kling_spell_short_kujiin.casc` | `kling_saya_spell_short_kujiin.mp4` |
+| **Short Spell Cast (*Kuji-in* Seal)** | Lowers katana slightly in right hand, raises left hand in two-finger *Kuji-in* spell seal (index + middle parallel straight up, ring + pinky curled, thumb tucked on ring), returns to combat idle | `0..36` (`1.20s` @ 30fps, 10 `LINEAR` keys) | ✅ Cascadeur ready (3-angle hand + Video-vs-Casc verified) | `D:/AI/anims/saya/cascadeur/saya_v2_kling_spell_short_kujiin_v2.casc` | `kling_saya_spell_short_kujiin.mp4` |
+| **Spell-Charge Loop (*Kuji-in* Chant)** | Seamless infinite charging loop (`f0 == f48`) built directly from `f16` *Kuji-in* hold — rhythmic breathing/hips gather, subtle resonant mana pulse on raised seal hand, grounded planted feet | `0..48` (`1.60s` @ 30fps, 9 `LINEAR` keys, `0.000cm` loop seam) | ✅ Cascadeur ready (4-angle + 5 body-part close-up verified) | `D:/AI/anims/saya/cascadeur/saya_v2_spell_charge_loop.casc` | Built from `saya_v2_kling_spell_short_kujiin_v2.casc` `f16` |
 
 ### Planned / Future Saya Branches
 - **All 7 main Saya 3-hit combo branches + all 6 intermediate hit-to-idle transitions complete in Cascadeur!** *(Next: split & export GLBs to Godot CombatDirector, or start next character.)*
