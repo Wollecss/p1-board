@@ -51,6 +51,11 @@ Every mid-combo hit has its own Cascadeur recovery clip back to canonical battle
 | **`H2 → Idle`** | `saya_v2_kling_hhh_heavy_clean.casc` `f100` | `0..24` (`0.80s`) | `D:/AI/anims/saya/cascadeur/transitions/saya_v2_H2_to_idle.casc` | ✅ `min_head=22.8cm`, `0.00cm` knee err |
 | **`H-L → Idle`** | `saya_v2_kling_branch3_hll_swallow.casc` `f30` | `0..20` (`0.67s`) | `D:/AI/anims/saya/cascadeur/transitions/saya_v2_HL_swallow_to_idle.casc` | ✅ `min_head=29.3cm`, `0.00cm` knee err |
 
+### Magic / Spell Casting Animations (From Combat Idle)
+| Spell Type | Description | Duration | Status | Cascadeur File | Source Video |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Short Spell Cast (*Kuji-in* Seal)** | Lowers katana slightly in right hand, raises left hand in two-finger *Kuji-in* spell seal (index + middle straight up, ring + pinky curled, thumb tucked), returns to combat idle | `0..36` (`1.20s` @ 30fps, 10 `LINEAR` keys) | ✅ Cascadeur ready (Video-vs-Casc + macro hand seal verified) | `D:/AI/anims/saya/cascadeur/saya_v2_kling_spell_short_kujiin.casc` | `kling_saya_spell_short_kujiin.mp4` |
+
 ### Planned / Future Saya Branches
 - **All 7 main Saya 3-hit combo branches + all 6 intermediate hit-to-idle transitions complete in Cascadeur!** *(Next: split & export GLBs to Godot CombatDirector, or start next character.)*
 
